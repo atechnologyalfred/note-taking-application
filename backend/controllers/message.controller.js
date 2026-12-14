@@ -81,19 +81,24 @@ export const getConversations = async (req, res, next) => {
     }
 }
 
-// admin get one conversation
+// admin get user message
 
 export const getConversation = async (req, res, next) => {
     try {
-        const conversation = await Conversation.find({ _id: req.params.id });
+        const conversation = await Conversation.find({ _id: req.params.id })
         if (!conversation) {
             return res.status(409).json({ message: "Conversation not found" });
         }
-        console.log(conversation);
+        const message = await Message.find({ conversation: conversation._id });
+        if (!message) {
+            return res.status(409).json({ message: "Message not found" })
+        }
+
+
         return res.status(200).json({
             sucess: true,
-            message: "Conversation fetched",
-            data: conversation
+            message: "messages fetched",
+            data: message
         })
     } catch (err) {
         console.error(err.message);

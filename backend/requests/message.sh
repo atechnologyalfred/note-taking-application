@@ -22,11 +22,11 @@
 # }' | jq
 
 # Admin view all messages with a user
-# curl -X GET http://localhost:5001/api/v1/admin/conversation/6b1d344adb6922e33c5115be \
-# -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTlhNTZhNTYxNzk5OTFlZjA5MTIyMiIsImlhdCI6MTc5NzExNzMyOCwiZXhwIjoxNzk3MTIwOTI4fQ.cDcp7bs82217nad3a56SbHTvdPm1SEd7ehGfTXCwnsc" | jq
+curl -X GET http://localhost:5001/api/v1/admin/conversation/6b1f0adf2b73420fabab83b1 \
+-H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTlhNTZhNTYxNzk5OTFlZjA5MTIyMiIsImlhdCI6MTc5NzIzNTE2MSwiZXhwIjoxNzk3MjM4NzYxfQ.ud-PlQYdNm9bxuP_rOyHExp-LY4-zV7BPKaDJ6CFlCc" | jq
 
 
 
 # Admin view all conversations
-curl -X GET http://localhost:5001/api/v1/admin/conversations \
--H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTlhNTZhNTYxNzk5OTFlZjA5MTIyMiIsImlhdCI6MTc5NzIwOTM3NiwiZXhwIjoxNzk3MjEyOTc2fQ.AWm1a7a-1gvF0M_zPA_acgPM4C2jLGDf5B1OEhXhS1Y" | jq
+# curl -X GET http://localhost:5001/api/v1/admin/conversations \
+# -H "Authorization: Bearer " | jqc
