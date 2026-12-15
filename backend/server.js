@@ -7,6 +7,8 @@ import authRouter from './routes/auth.route.js';
 import { connectDB } from './config/db.js';
 import ratelimiter from './middleware/rateLimiter.js';
 import messageRouter from './routes/message.route.js';
+import swaggerUi from 'swagger-ui-express';
+import openapiSpecification from './swagger.js';
 dotenv.config();
 const { PORT } = process.env ?? 3000
 const { FRONTEND_URL } = process.env;
@@ -16,6 +18,14 @@ app.use(cors({
     origin: FRONTEND_URL,
     credentials: true
 }));
+
+app.get('/', (req, res) => {
+    res.redirect('/docs');
+});
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(openapiSpecification));
+app.get('/openapi.json', (req, res) => {
+    res.json(openapiSpecification);
+});
 
 app.get("/test", (req, res) => {
     return res.json({ message: "Testing ..." })
