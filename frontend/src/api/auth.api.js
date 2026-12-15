@@ -1,13 +1,13 @@
 import axios from "axios"
 const authAPI = axios.create({
-    baseURL: "http://localhost:5001/api/v1/auth",
+    baseURL: "AUTH_API",
     headers: {
         "Content-Type": "application/json"
     }
 })
 
 export const api = axios.create({
-    baseURL: "http://localhost:5001/api/v1",
+    baseURL: "NOTE_API",
 })
 
 api.interceptors.request.use(
