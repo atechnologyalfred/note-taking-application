@@ -1,13 +1,13 @@
 import axios from "axios"
 const authAPI = axios.create({
-    baseURL: `${import.meta.env.AUTH_API}`,
+    baseURL: `${import.meta.env.VITE_AUTH_API}`,
     headers: {
         "Content-Type": "application/json"
     }
 })
 
 export const api = axios.create({
-    baseURL: `${import.meta.env.NOTE_API}`,
+    baseURL: `${import.meta.env.VITE_NOTE_API}`,
 })
 
 api.interceptors.request.use(
