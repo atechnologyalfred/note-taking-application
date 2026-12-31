@@ -2,6 +2,13 @@
 
 A full-stack MERN application for creating and managing personal notes, with role-based user and admin areas and a conversation API for user support.
 
+## Live deployment
+
+- **Frontend:** https://note-taking-app-ochre-three.vercel.app/
+- **Backend:** https://note-taking-application-yuva.onrender.com
+- **Interactive API documentation:** https://note-taking-application-yuva.onrender.com/docs
+- **OpenAPI specification:** https://note-taking-application-yuva.onrender.com/openapi.json
+
 ## Features
 
 - Register and log in with email and password.
@@ -90,9 +97,21 @@ npm install
 npm run dev
 ```
 
-Vite serves the frontend at `http://localhost:5173` by default. The current Axios clients use `http://localhost:5001/api/v1`; if the backend runs on a different host or port, update the base URLs in `frontend/src/api/auth.api.js`.
+Vite serves the frontend at `http://localhost:5173` by default. The Axios clients read their base URLs from `VITE_NOTE_API` and `VITE_AUTH_API`.
+
+Create `frontend/.env` for the deployed backend:
+
+```dotenv
+VITE_NOTE_API=https://note-taking-application-yuva.onrender.com/api/v1
+VITE_AUTH_API=https://note-taking-application-yuva.onrender.com/api/v1/auth
+```
 
 ## API documentation
+
+Production API documentation:
+
+- https://note-taking-application-yuva.onrender.com/docs
+- https://note-taking-application-yuva.onrender.com/openapi.json
 
 When the backend is running, open:
 
@@ -106,20 +125,20 @@ Protected endpoints require a bearer JWT. Log in using the authentication endpoi
 
 All API routes use the `/api/v1` prefix.
 
-| Method | Route | Access |
-| --- | --- | --- |
-| `POST` | `/auth/register` | Public |
-| `POST` | `/auth/login` | Public |
-| `POST` | `/create-note` | User |
-| `GET` | `/my-notes` | User |
-| `GET` | `/my-note/:id` | User |
-| `PUT` | `/update-note/:id` | User |
-| `DELETE` | `/delete-note/:id` | User |
-| `POST` | `/user/send-message` | User |
-| `GET` | `/user/view-message/:id` | User |
-| `GET` | `/admin/conversations` | Admin |
-| `GET` | `/admin/conversation/:id` | Admin |
-| `POST` | `/admin/conversations/:id/reply` | Admin |
+| Method   | Route                            | Access |
+| -------- | -------------------------------- | ------ |
+| `POST`   | `/auth/register`                 | Public |
+| `POST`   | `/auth/login`                    | Public |
+| `POST`   | `/create-note`                   | User   |
+| `GET`    | `/my-notes`                      | User   |
+| `GET`    | `/my-note/:id`                   | User   |
+| `PUT`    | `/update-note/:id`               | User   |
+| `DELETE` | `/delete-note/:id`               | User   |
+| `POST`   | `/user/send-message`             | User   |
+| `GET`    | `/user/view-message/:id`         | User   |
+| `GET`    | `/admin/conversations`           | Admin  |
+| `GET`    | `/admin/conversation/:id`        | Admin  |
+| `POST`   | `/admin/conversations/:id/reply` | Admin  |
 
 Note creation accepts `multipart/form-data` with `title` and `content`; `image` is optional.
 
@@ -141,10 +160,12 @@ The backend's current `test` script is a placeholder; no automated backend test 
 
 ## Deployment notes
 
+- The frontend is deployed on Vercel at https://note-taking-app-ochre-three.vercel.app/
+- The backend is deployed on Render at https://note-taking-application-yuva.onrender.com
 - Deploy the backend and frontend as separate services or apps.
 - Set the backend environment variables in the hosting provider. Configure `FRONTEND_URL` to the deployed frontend's exact origin.
 - Set `PORT` through the backend host's environment; for local development it must match the port in the frontend API base URL.
-- The frontend API base URL is currently hard-coded to localhost. Update it to the deployed backend URL before building the production frontend.
+- Set `VITE_NOTE_API` and `VITE_AUTH_API` in Vercel to the deployed backend URLs shown above.
 - For a Render backend deployment, visiting the service base URL opens Swagger UI via the `/` redirect.
 - Use a persistent MongoDB service and valid Upstash and Cloudinary credentials for the corresponding features.
 
